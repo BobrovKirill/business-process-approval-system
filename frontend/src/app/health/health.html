@@ -1,0 +1,25 @@
+<div class="health-panel">
+  <section aria-labelledby="title">
+    <header>
+      <h1 id="title">Состояние API</h1>
+      <code class="endpoint"><b>GET</b> /api/health</code>
+    </header>
+
+    @let health = state();
+    <div aria-live="polite">
+      @switch (health.kind) {
+        @case ('ready') {
+          <p class="status success">API доступен</p>
+          <pre aria-label="Ответ сервера"><code>{{ health.response | json }}</code></pre>
+        }
+        @case ('offline') { <p class="status error">Нет связи с API</p> }
+        @case ('invalid') { <p class="status error">Неожиданный формат ответа</p> }
+        @default { <p class="status">Проверяем соединение…</p> }
+      }
+    </div>
+
+    <button type="button" [disabled]="health.kind === 'loading'" (click)="checkHealth()">
+      Проверить снова
+    </button>
+  </section>
+</div>

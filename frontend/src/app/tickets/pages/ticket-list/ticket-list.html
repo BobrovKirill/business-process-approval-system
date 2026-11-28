@@ -1,0 +1,35 @@
+<h1>Главные тикеты</h1>
+
+@let result = state();
+
+<div aria-live="polite" aria-atomic="true">
+  @if (result.kind === 'loading') {
+    <p class="message">Загружаем тикеты…</p>
+  } @else if (result.kind === 'error') {
+    <div class="message">
+      <p>Не удалось загрузить тикеты.</p>
+      <button type="button" (click)="load()">Повторить</button>
+    </div>
+  } @else if (result.tickets.length === 0) {
+    <p class="message">Тикетов пока нет.</p>
+  }
+</div>
+
+@if (result.kind === 'ready' && result.tickets.length > 0) {
+  <ul class="tickets" role="list">
+    @for (ticket of result.tickets; track ticket.id) {
+      <li class="ticket">
+        <div class="ticket-body">
+          <h2>{{ ticket.title }}</h2>
+          @if (ticket.description?.trim()) {
+            <p class="description">{{ ticket.description }}</p>
+          }
+        </div>
+        <div class="ticket-meta">
+          <span>№ {{ ticket.id }}</span>
+          <time [attr.datetime]="ticket.createdAt">{{ formatDate(ticket.createdAt) }}</time>
+        </div>
+      </li>
+    }
+  </ul>
+}

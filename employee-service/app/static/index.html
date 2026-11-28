@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кадровый сервис</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-return-to="__RETURN_TO__">
+  <main aria-label="Кадровый сервис">
+    <p class="loading" id="loading" role="status">Загрузка профиля…</p>
+    <section id="login-view" aria-labelledby="login-title" hidden>
+      <h1 id="login-title">Вход в кадровый сервис</h1>
+      <form id="login-form">
+        <label for="login">Логин</label>
+        <input id="login" name="login" autocomplete="username" maxlength="100" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="512" required>
+        <button type="submit">Войти</button>
+      </form>
+    </section>
+    <section id="profile-view" aria-labelledby="profile-title" hidden>
+      <h1 id="profile-title" tabindex="-1">Мой профиль</h1>
+      <dl>
+        <dt>ФИО</dt><dd id="full-name"></dd>
+        <dt>Отдел</dt><dd id="department"></dd>
+        <dt>Должность</dt><dd id="position"></dd>
+      </dl>
+      <div class="actions">
+        <a class="button" href="__APP_HOME__">Перейти к согласованиям</a>
+        <button id="logout" class="secondary" type="button">Выйти</button>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="retry" class="secondary" type="button" hidden>Повторить</button>
+  </main>
+</body>
+</html>

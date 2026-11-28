@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  color: #18282d;
+}
+
+.health-panel {
+  display: grid;
+  place-items: center;
+}
+
+section {
+  width: min(100%, 440px);
+  box-sizing: border-box;
+  padding: clamp(22px, 5vw, 36px);
+  border: 1px solid #cfdad7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+h1 { margin: 0 0 12px; font-size: 1.7rem; }
+.endpoint { color: #46565a; }
+.endpoint b { color: #16705e; }
+.status { display: flex; align-items: center; gap: 9px; margin: 28px 0 14px; }
+.status::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #79898d; }
+.status.success::before { background: #13775b; }
+.status.error::before { background: #b24238; }
+pre { margin: 0; padding: 16px; border-radius: 6px; background: #f1f5f4; overflow: auto; }
+button { margin-top: 22px; padding: 9px 14px; font: inherit; color: #fff; background: #1b5046; border: 0; border-radius: 6px; cursor: pointer; }
+button:focus-visible { outline: 3px solid #31967f; outline-offset: 3px; }
+button:disabled { opacity: .6; cursor: wait; }
